@@ -66,3 +66,9 @@ fun DataSiswa.toUiStateSiswa(isEntryValid: Boolean = false):
     isEntryValid = isEntryValid
 )
 
+fun DataSiswa.toDetailSiswa(): DetailSiswa = DetailSiswa(
+    id = id,
+    nama = nama,
+    alamat = alamat,
+    telpon = telpon
+)
