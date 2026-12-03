@@ -1,5 +1,6 @@
 package com.example.pertemuan11.viewmodel
 
+import android.util.Log
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
@@ -17,24 +18,29 @@ sealed interface StatusUiSiswa {
     object Loading : StatusUiSiswa
 }
 
-class HomeViewModel(private val repositoryDataSiswa: RepositoryDataSiswa): ViewModel() {
+class HomeViewModel(private val repositoryDataSiswa: RepositoryDataSiswa) : ViewModel() {
     var listSiswa: StatusUiSiswa by mutableStateOf(StatusUiSiswa.Loading)
         private set
 
-    init{
+    init {
         loadSiswa()
     }
 
-    fun loadSiswa(){
+    fun loadSiswa() {
         viewModelScope.launch {
             listSiswa = StatusUiSiswa.Loading
             listSiswa = try {
-                StatusUiSiswa.Success(repositoryDataSiswa.getDataSiswa())
-            } catch (e:IOException){
+                val hasil = repositoryDataSiswa.getDataSiswa()
+                Log.e("HOME_ERR", "SUKSES, jumlah data: ${hasil.size}")
+                StatusUiSiswa.Success(hasil)
+            } catch (e: IOException) {
+                Log.e("HOME_ERR", "IO: ${e.message}", e)
                 StatusUiSiswa.Error
-            } catch (e:HttpException){
+            } catch (e: HttpException) {
+                Log.e("HOME_ERR", "HTTP: ${e.code()}", e)
                 StatusUiSiswa.Error
             } catch (e: Exception) {
+                Log.e("HOME_ERR", "LAIN: $e", e)
                 StatusUiSiswa.Error
             }
         }
