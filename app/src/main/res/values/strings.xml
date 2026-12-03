@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name">Pertemuan11</string>
+    <string name="app_name">Data Siswa</string>
     <string name="entry_siswa">Tambah Siswa</string>
     <string name="nama">Nama Siswa</string>
     <string name="alamat">Alamat Siswa</string>
