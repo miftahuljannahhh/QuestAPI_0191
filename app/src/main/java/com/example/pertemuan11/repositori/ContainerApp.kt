@@ -2,8 +2,7 @@ package com.example.pertemuan11.repositori
 
 import android.app.Application
 import com.example.pertemuan11.apiservice.ServiceApiSiswa
-import com.jakewharton.retrofit2.converter.kotlinx.serialization
-.asConverterFactory
+import com.jakewharton.retrofit2.converter.kotlinx.serialization.asConverterFactory
 import kotlinx.serialization.json.Json
 import okhttp3.MediaType.Companion.toMediaType
 import okhttp3.OkHttpClient
@@ -15,14 +14,15 @@ interface ContainerApp {
 }
 
 class DefaultContainerApp : ContainerApp{
-    private  val baseurl = "http://10.0.2.2/umyTI/"
+    // Menggunakan IP Wi-Fi laptop untuk menghindari blokir firewall emulator
+    private val baseurl = "http://10.200.34.240/umyTI/"
 
-//    val logging = HttpLoggingInterceptor().apply {
-//        level = HttpLoggingInterceptor.Level.BODY
-//    }
-//    val klien = OkHttpClient.Builder()
-//        .addInterceptor(logging)
-//        .build()
+    val logging = HttpLoggingInterceptor().apply {
+        level = HttpLoggingInterceptor.Level.BODY
+    }
+    val klien = OkHttpClient.Builder()
+        .addInterceptor(logging)
+        .build()
 
     private val retrofit: Retrofit = Retrofit.Builder()
         .baseUrl(baseurl)
@@ -33,7 +33,7 @@ class DefaultContainerApp : ContainerApp{
                 isLenient = true
             }.asConverterFactory("application/json".toMediaType())
         )
-//        .client(klien)
+        .client(klien)
         .build()
 
     private val retrofitService : ServiceApiSiswa by lazy {
@@ -41,7 +41,8 @@ class DefaultContainerApp : ContainerApp{
     }
 
     override val repositoryDataSiswa: RepositoryDataSiswa by lazy {
-        JaringanRepositoryDataSiswa(retrofitService) }
+        JaringanRepositoryDataSiswa(retrofitService)
+    }
 }
 
 class AplikasiDataSiswa : Application() {
